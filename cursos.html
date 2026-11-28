@@ -1,0 +1,156 @@
+<!doctype html>
+<html class="no-js" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Catálogo de cursos | Academia Conquer Crypto</title>
+    <meta
+      name="description"
+      content="Descubre el listado completo de nuestros cursos"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <figure class="header__logo">
+        <a href="index.html">
+          <img
+            src="img/common/logotipo-conquer-crypto.png"
+            alt="Logotipo de Conquer Crypto"
+          />
+        </a>
+      </figure>
+
+      <!-- Checkbox oculto para controlar el menú móvil -->
+      <input type="checkbox" id="menu-toggle" class="header__checkbox" />
+
+      <!-- Botón hamburguesa -->
+      <label
+        for="menu-toggle"
+        class="header__hamburger"
+        aria-label="Abrir menú"
+      >
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html" class="nav__link">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="quienes-somos.html" class="nav__link">Quiénes Somos</a>
+          </li>
+          <li class="nav__item">
+            <a href="cursos.html" class="nav__link nav__link--active">Cursos</a>
+          </li>
+          <li class="nav__item">
+            <a href="blog.html" class="nav__link">Blog</a>
+          </li>
+          <li class="nav__item">
+            <a href="registro.html" class="nav__link">Registro</a>
+          </li>
+          <li class="nav__item">
+            <a href="login.html" class="nav__link">Login</a>
+          </li>
+          <li class="nav__item">
+            <a href="contacto.html" class="nav__link">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Encabezado del catálogo de cursos -->
+      <section class="courses-page__hero">
+        <div class="courses-page__container">
+          <span class="courses-page__badge">Catálogo Formativo</span>
+          <h1 class="courses-page__title">
+            Descubre el catálogo de cursos que podrás realizar en
+            <span>Conquer Crypto</span>
+          </h1>
+          <p class="courses-page__description">
+            Comienza tu carrera como Desarrollador Blockchain profesional. Únete
+            a los más de
+            <strong>500 alumnos</strong> que ya forman parte del Máster.
+          </p>
+        </div>
+      </section>
+
+      <!-- Listado de cursos -->
+      <section class="courses-catalog">
+        <div class="courses-catalog__container">
+          <header class="courses-catalog__header">
+            <span class="courses-catalog__badge">Formación Especializada</span>
+            <h2 class="courses-catalog__title">Últimos <span>cursos</span></h2>
+            <p class="courses-catalog__subtitle">
+              Descubre los últimos cursos que podrás encontrar en nuestra
+              plataforma
+            </p>
+          </header>
+
+          <div class="courses-catalog__grid">
+            <article class="card">
+              <div class="card__tag">FullStack & Blockchain</div>
+              <h3 class="card__title">Curso de Desarrollo FullStack</h3>
+              <p class="card__text">
+                Aprende la profesión con salarios de media de más de $100,000 al
+                año, de la mano del Máster en Desarrollo Blockchain de Conquer
+                Blocks.
+              </p>
+              <a href="cursos/curso-fullstack.html" class="card__link">
+                Ver curso <span>&rarr;</span>
+              </a>
+            </article>
+
+            <article class="card">
+              <div class="card__tag card__tag--indigo">
+                Inteligencia Artificial
+              </div>
+              <h3 class="card__title">
+                Curso de Desarrollo en Inteligencia Artificial
+              </h3>
+              <p class="card__text">
+                Aprende a Desarrollar en la Tecnología Emergente que más rápido
+                crece de la historia. Domina el Desarrollo de Algoritmos de
+                Machine Learning, Deep Learning, Natural Language Processing y
+                Computer Vision, aunque no tengas conocimientos previos de
+                tecnología ni programación.
+              </p>
+              <a href="cursos/curso-ia.html" class="card__link">
+                Ver curso <span>&rarr;</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__text">
+          © Conquer Crypto 2023 -
+          <a href="aviso-legal.html" class="footer__link">Aviso Legal</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

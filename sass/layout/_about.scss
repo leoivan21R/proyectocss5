@@ -1,0 +1,91 @@
+// ==========================================
+// SECCIÓN 1: DESCUBRE CONQUER CRYPTO
+// ==========================================
+.about {
+  background-color: $bg-darker;
+  color: $text-light;
+  padding: 4rem 1.5rem;
+  font-family: $font-body;
+  border-top: 1px solid rgba($text-light, 0.06);
+
+  @include desktop {
+    padding: 5.5rem 2rem;
+  }
+
+  &__container {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  &__card {
+    position: relative;
+    text-align: center;
+    padding: 3rem 1.75rem;
+    border-radius: 1.25rem;
+    background: linear-gradient(
+      145deg,
+      rgba($bg-card, 0.7),
+      rgba($bg-dark, 0.9)
+    );
+    border: 1px solid rgba($accent-cyan, 0.2);
+    box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.6);
+
+    @include desktop {
+      padding: 4rem 3.5rem;
+    }
+  }
+
+  &__badge {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    margin-bottom: 1rem;
+    font-family: $font-heading;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $accent-cyan;
+    background-color: rgba($accent-cyan, 0.1);
+    border: 1px solid rgba($accent-cyan, 0.3);
+    border-radius: 999px;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    margin: 0 0 1rem;
+    line-height: 1.2;
+  }
+
+  &__description {
+    font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+    line-height: 1.65;
+    color: $text-muted;
+    max-width: 54ch;
+    margin: 0 auto 2rem;
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.85rem;
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 0.5rem;
+    background: linear-gradient(135deg, $accent-cyan, $accent-indigo);
+    color: $bg-darker;
+    box-shadow: 0 8px 25px rgba($accent-cyan, 0.25);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba($accent-cyan, 0.45);
+    }
+  }
+}

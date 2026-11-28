@@ -1,0 +1,156 @@
+<!doctype html>
+<html class="no-js" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Iniciar sesión | Fórmate en FullStack y Blockchain Developer</title>
+    <meta
+      name="description"
+      content="Descubre y aprende todo lo relacionado con el Desarrollo FullStack"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <figure class="header__logo">
+        <a href="index.html">
+          <img
+            src="img/common/logotipo-conquer-crypto.png"
+            alt="Logotipo de Conquer Crypto"
+          />
+        </a>
+      </figure>
+
+      <!-- Checkbox oculto para controlar el menú móvil -->
+      <input type="checkbox" id="menu-toggle" class="header__checkbox" />
+
+      <!-- Botón hamburguesa -->
+      <label
+        for="menu-toggle"
+        class="header__hamburger"
+        aria-label="Abrir menú"
+      >
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html" class="nav__link">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="quienes-somos.html" class="nav__link">Quiénes Somos</a>
+          </li>
+          <li class="nav__item">
+            <a href="cursos.html" class="nav__link">Cursos</a>
+          </li>
+          <li class="nav__item">
+            <a href="blog.html" class="nav__link">Blog</a>
+          </li>
+          <li class="nav__item">
+            <a href="registro.html" class="nav__link">Registro</a>
+          </li>
+          <li class="nav__item">
+            <a href="login.html" class="nav__link nav__link--active">Login</a>
+          </li>
+          <li class="nav__item">
+            <a href="contacto.html" class="nav__link">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="auth-page">
+        <div class="auth-page__container auth-page__container--compact">
+          <header class="auth-page__header">
+            <span class="auth-page__badge">Portal Alumnos</span>
+            <h1 class="auth-page__title">Iniciar <span>sesión</span></h1>
+            <p class="auth-page__subtitle">
+              Para poder acceder a nuestra academia necesitamos que inicies
+              sesión
+            </p>
+          </header>
+
+          <form
+            class="form"
+            action="#"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <div class="form__grid form__grid--single">
+              <div class="form__group">
+                <label for="email" class="form__label">Email</label>
+                <input
+                  type="email"
+                  name="email"
+                  id="email"
+                  class="form__input"
+                  placeholder="tu@email.com"
+                  required
+                />
+              </div>
+
+              <div class="form__group">
+                <label for="pass" class="form__label">Password</label>
+                <input
+                  type="password"
+                  name="pass"
+                  id="pass"
+                  class="form__input"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form__actions">
+              <button type="submit" class="form__btn form__btn--primary">
+                Enviar
+              </button>
+              <input
+                type="reset"
+                value="Borrar formulario"
+                class="form__btn form__btn--secondary"
+              />
+            </div>
+
+            <p class="form__footer-note">
+              ¿Aún no tienes cuenta?
+              <a href="registro.html" class="form__inline-link"
+                >Regístrate aquí</a
+              >
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__text">
+          © Conquer Crypto 2023 -
+          <a href="aviso-legal.html" class="footer__link">Aviso Legal</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

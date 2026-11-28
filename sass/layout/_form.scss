@@ -1,0 +1,155 @@
+.form {
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    145deg,
+    rgba($bg-card, 0.65),
+    rgba($bg-dark, 0.9)
+  );
+  border: 1px solid rgba($text-light, 0.1);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
+
+  @include tablet {
+    padding: 2.75rem 2.5rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+
+    @include tablet {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    &--full {
+      @include tablet {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  &__label {
+    font-family: $font-heading;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: $text-light;
+    letter-spacing: 0.01em;
+  }
+
+  &__input,
+  &__textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-family: $font-body;
+    font-size: 0.98rem;
+    color: $text-light;
+    background-color: rgba($bg-darker, 0.75);
+    border: 1px solid rgba($text-light, 0.14);
+    border-radius: 0.6rem;
+    outline: none;
+    color-scheme: dark; // Hace que el selector de fecha (date) use el calendario oscuro nativo
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+
+    &::placeholder {
+      color: rgba($text-muted, 0.6);
+    }
+
+    &:focus {
+      border-color: $accent-cyan;
+      background-color: rgba($bg-darker, 0.95);
+      box-shadow: 0 0 0 3px rgba($accent-cyan, 0.18);
+    }
+  }
+
+  &__textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  // Estilo personalizado para el input de archivo
+  &__input--file {
+    padding: 0.55rem 0.75rem;
+    cursor: pointer;
+
+    &::file-selector-button {
+      margin-right: 0.9rem;
+      padding: 0.45rem 0.9rem;
+      font-family: $font-heading;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: $bg-darker;
+      background: linear-gradient(135deg, $accent-cyan, $accent-indigo);
+      border: none;
+      border-radius: 0.4rem;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+
+    @include tablet {
+      flex-direction: row;
+      justify-content: flex-end;
+    }
+  }
+
+  &__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.85rem;
+    font-family: $font-heading;
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.55rem;
+    cursor: pointer;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+
+    &--primary {
+      background: linear-gradient(135deg, $accent-cyan, $accent-indigo);
+      color: $bg-darker;
+      box-shadow: 0 8px 25px rgba($accent-cyan, 0.28);
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba($accent-cyan, 0.45);
+      }
+    }
+
+    &--secondary {
+      background-color: rgba($text-light, 0.06);
+      color: $text-muted;
+      border: 1px solid rgba($text-light, 0.14);
+
+      &:hover {
+        background-color: rgba($text-light, 0.12);
+        color: $text-light;
+        border-color: rgba($accent-cyan, 0.4);
+      }
+    }
+  }
+}

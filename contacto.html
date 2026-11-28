@@ -1,0 +1,181 @@
+<!doctype html>
+<html class="no-js" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contacta con nosotros | Academia Conquer Crypto</title>
+    <meta name="description" content="Déjanos tu mensaje" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
+
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <figure class="header__logo">
+        <a href="index.html">
+          <img
+            src="img/common/logotipo-conquer-crypto.png"
+            alt="Logotipo de Conquer Crypto"
+          />
+        </a>
+      </figure>
+
+      <!-- Checkbox oculto para controlar el menú móvil -->
+      <input type="checkbox" id="menu-toggle" class="header__checkbox" />
+
+      <!-- Botón hamburguesa -->
+      <label
+        for="menu-toggle"
+        class="header__hamburger"
+        aria-label="Abrir menú"
+      >
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+      </label>
+
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html" class="nav__link">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="quienes-somos.html" class="nav__link">Quiénes Somos</a>
+          </li>
+          <li class="nav__item">
+            <a href="cursos.html" class="nav__link">Cursos</a>
+          </li>
+          <li class="nav__item">
+            <a href="blog.html" class="nav__link">Blog</a>
+          </li>
+          <li class="nav__item">
+            <a href="registro.html" class="nav__link">Registro</a>
+          </li>
+          <li class="nav__item">
+            <a href="login.html" class="nav__link">Login</a>
+          </li>
+          <li class="nav__item">
+            <a href="contacto.html" class="nav__link nav__link--active"
+              >Contacto</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- Encabezado de Contacto -->
+      <section class="contact-page__hero">
+        <div class="contact-page__container">
+          <span class="contact-page__badge">Soporte & Consultas</span>
+          <h1 class="contact-page__title">
+            Contacta con <span>nosotros</span>
+          </h1>
+          <p class="contact-page__description">
+            Contacta con nosotros y haznos las consultas que necesites.
+          </p>
+        </div>
+      </section>
+
+      <!-- Contenido principal: Formulario + Mapa -->
+      <section class="contact-section">
+        <div class="contact-section__container">
+          <div class="contact-section__grid">
+            <!-- Columna 1: Formulario -->
+            <div class="contact-section__form-wrapper">
+              <h2 class="contact-section__heading">Formulario</h2>
+              <form class="form" action="#" method="post">
+                <div class="form__grid form__grid--single">
+                  <div class="form__group">
+                    <label for="name" class="form__label">Nombre</label>
+                    <input
+                      type="text"
+                      name="name"
+                      id="name"
+                      class="form__input"
+                      placeholder="Tu nombre"
+                      required
+                    />
+                  </div>
+
+                  <div class="form__group">
+                    <label for="email" class="form__label">Email</label>
+                    <input
+                      type="email"
+                      name="email"
+                      id="email"
+                      class="form__input"
+                      placeholder="tu@email.com"
+                      required
+                    />
+                  </div>
+
+                  <div class="form__group">
+                    <label for="comment" class="form__label">Comentario</label>
+                    <textarea
+                      name="comment"
+                      id="comment"
+                      rows="5"
+                      class="form__textarea"
+                      placeholder="Escribe aquí tu consulta..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div class="form__actions">
+                  <button type="submit" class="form__btn form__btn--primary">
+                    Enviar
+                  </button>
+                  <input
+                    type="reset"
+                    value="Borrar formulario"
+                    class="form__btn form__btn--secondary"
+                  />
+                </div>
+              </form>
+            </div>
+
+            <!-- Columna 2: Mapa -->
+            <div class="contact-section__map-wrapper">
+              <h2 class="contact-section__heading">Puedes encontrarnos aquí</h2>
+              <div class="contact-map">
+                <iframe
+                  class="contact-map__iframe"
+                  src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1590.1374022616253!2d-3.613959253652233!3d37.14616472430474!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2ses!4v1688535349624!5m2!1ses!2ses"
+                  allowfullscreen=""
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title="Ubicación de Academia Conquer Crypto"
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__text">
+          © Conquer Crypto 2023 -
+          <a href="aviso-legal.html" class="footer__link">Aviso Legal</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

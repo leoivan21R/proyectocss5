@@ -1,29 +1,249 @@
 <!doctype html>
 <html class="no-js" lang="">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Academia Conquer Crypto | Fórmate en FullStack y Blockchain Developer
+    </title>
+    <meta
+      name="description"
+      content="Descubre y aprende todo lo relacionado con el Desarrollo FullStack"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CSS Proyectos XX - Nombre del proyecto</title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
 
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="css/style.css" />
 
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#fafafa" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
 
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
-</head>
+  <body>
+    <header class="header">
+      <figure class="header__logo">
+        <a href="index.html"
+          ><img
+            src="img/common/logotipo-conquer-crypto.png"
+            alt="Logotipo de Conquer Crypto"
+        /></a>
+      </figure>
 
-<body>
+      <!-- Checkbox oculto para controlar el estado abierto/cerrado -->
+      <input type="checkbox" id="menu-toggle" class="header__checkbox" />
 
+      <!-- Botón hamburguesa (3 líneas) -->
+      <label
+        for="menu-toggle"
+        class="header__hamburger"
+        aria-label="Abrir menú"
+      >
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+        <span class="header__line"></span>
+      </label>
 
-</body>
+      <nav class="nav">
+        <ul class="nav__list">
+          <li class="nav__item">
+            <a href="index.html" class="nav__link nav__link--active">Home</a>
+          </li>
+          <li class="nav__item">
+            <a href="quienes-somos.html" class="nav__link">Quiénes Somos</a>
+          </li>
+          <li class="nav__item">
+            <a href="cursos.html" class="nav__link">Cursos</a>
+          </li>
+          <li class="nav__item">
+            <a href="blog.html" class="nav__link">Blog</a>
+          </li>
+          <li class="nav__item">
+            <a href="registro.html" class="nav__link">Registro</a>
+          </li>
+          <li class="nav__item">
+            <a href="login.html" class="nav__link">Login</a>
+          </li>
+          <li class="nav__item">
+            <a href="contacto.html" class="nav__link">Contacto</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
 
+    <main>
+      <section class="hero">
+        <div class="hero__container">
+          <div class="hero__content">
+            <span class="hero__badge">FullStack & Blockchain</span>
+            <h1 class="hero__title">
+              Bienvenido a la academia de desarrollo
+              <span>FullStack de Conquer Crypto</span>
+            </h1>
+            <p class="hero__description">
+              Aprende las habilidades que las empresas del sector Blockchain
+              demandan hoy en día.
+            </p>
+            <div class="hero__actions">
+              <a href="cursos.html" class="hero__btn hero__btn--primary"
+                >Explorar cursos</a
+              >
+              <a
+                href="quienes-somos.html"
+                class="hero__btn hero__btn--secondary"
+                >Conoce la academia</a
+              >
+            </div>
+          </div>
+
+          <figure class="hero__media">
+            <div class="hero__glow"></div>
+            <img
+              class="hero__image"
+              src="img/home/banner-home.png"
+              alt="Aprende las habilidades que las empresas del sector Blockchain demandan hoy en día"
+            />
+            <figcaption class="hero__caption">
+              Panel de control de la Academia Conquer Crypto
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: QUIÉNES SOMOS / ABOUT -->
+      <section class="about">
+        <div class="about__container">
+          <div class="about__card">
+            <span class="about__badge">Nuestra Academia</span>
+            <h2 class="about__title">
+              Descubre quién es <span>Conquer Crypto</span>
+            </h2>
+            <p class="about__description">
+              Con Conquer Crypto te podrás formar en el apasionante mundo del
+              desarrollo FullStack y Blockchain
+            </p>
+            <a href="quienes-somos.html" class="about__btn">
+              Conoce Conquer Crypto
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: ÚLTIMOS CURSOS -->
+      <section class="courses">
+        <div class="courses__container">
+          <header class="courses__header">
+            <span class="courses__badge">Formación Especializada</span>
+            <h2 class="courses__title">Últimos <span>cursos</span></h2>
+            <p class="courses__subtitle">
+              Descubre los últimos cursos que podrás encontrar en nuestra
+              plataforma
+            </p>
+          </header>
+
+          <div class="courses__grid">
+            <article class="card">
+              <div class="card__tag">FullStack</div>
+              <h3 class="card__title">Curso de Desarrollo FullStack</h3>
+              <p class="card__text">Aprende todos los fundamentos de la web</p>
+              <a href="cursos/curso-fullstack.html" class="card__link">
+                Ver curso <span>&rarr;</span>
+              </a>
+            </article>
+
+            <article class="card">
+              <div class="card__tag card__tag--indigo">
+                Inteligencia Artificial
+              </div>
+              <h3 class="card__title">
+                Curso de Desarrollo en Inteligencia Artificial
+              </h3>
+              <p class="card__text">
+                Aprende todos los fundamentos de la industria de la IA
+              </p>
+              <a href="cursos/curso-ia.html" class="card__link">
+                Ver curso <span>&rarr;</span>
+              </a>
+            </article>
+          </div>
+
+          <p class="courses__footer-text">
+            Si quieres ver todos los cursos haz click
+            <a href="cursos.html" class="courses__inline-link">aquí</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: ÚLTIMAS NOTICIAS DEL BLOG -->
+      <section class="blog">
+        <div class="blog__container">
+          <header class="blog__header">
+            <span class="blog__badge">Actualidad Tech</span>
+            <h2 class="blog__title">Últimas <span>noticias del blog</span></h2>
+            <p class="blog__subtitle">
+              Descubre las últimas noticias de nuestro blog
+            </p>
+          </header>
+
+          <div class="blog__grid">
+            <article class="card card--blog">
+              <div class="card__tag">Roadmap</div>
+              <h3 class="card__title">
+                Tecnologías para ser Full-Stack Developer - Roadmap Completo
+              </h3>
+              <p class="card__text">
+                Ahora que ya sabemos qué es ser un Full-Stack, ¿Te gustaría
+                saber qué pasos seguir para conseguir ser uno de ellos y obtener
+                la insignia de Full-Stack Developer? Te lo contamos en este
+                post.
+              </p>
+              <a href="#" class="card__link">
+                Ver noticia <span>&rarr;</span>
+              </a>
+            </article>
+
+            <article class="card card--blog">
+              <div class="card__tag card__tag--indigo">Carrera & Salarios</div>
+              <h3 class="card__title">
+                ¿Qué es un Full-Stack Developer? Alta demanda y Buenos salarios
+              </h3>
+              <p class="card__text">
+                "FullStack", ese término tan de moda que escuchas cada día en
+                los anuncios de Instagram, de Facebook y hasta en los periódicos
+                digitales de hoy en día. ¿Pero te has preguntado alguna vez si
+                sabes realmente lo que es un Desarrollador Full-Stack.?
+              </p>
+              <a href="#" class="card__link">
+                Ver noticia <span>&rarr;</span>
+              </a>
+            </article>
+          </div>
+
+          <p class="blog__footer-text">
+            Si quieres ver todas las noticias haz click
+            <a href="blog.html" class="blog__inline-link">aquí</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__container">
+        <p class="footer__text">
+          © Conquer Crypto 2023 -
+          <a href="aviso-legal.html" class="footer__link">Aviso Legal</a>
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,141 @@
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background-color: $bg-header;
+  color: $text-color;
+  font-family: $font-primary;
+
+  @include desktop {
+    padding: 1.25rem 2rem; // Un poco más de respiro arriba/abajo para el logo grande
+  }
+
+  &__logo {
+    margin: 0;
+    flex-shrink: 0;
+    z-index: 20;
+
+    img {
+      width: 150px; // Tamaño en móvil y tablet (< 900px)
+      max-width: 100%;
+      height: auto;
+      display: block;
+      transition: width 0.3s ease; // Transición suave al redimensionar la ventana
+
+      @include desktop {
+        width: 210px; // Tamaño más grande en desktop (>= 900px)
+      }
+    }
+  }
+
+  &__checkbox {
+    display: none;
+  }
+
+  // Visible en CUALQUIER pantalla menor a 900px (0px hasta 899px)
+  &__hamburger {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    margin-left: auto; // Garantiza que siempre se pegue a la derecha
+    flex-shrink: 0; // Evita que las líneas se aplasten
+    cursor: pointer;
+    z-index: 20;
+
+    // Solo se oculta cuando la pantalla mide 900px o más
+    @include desktop {
+      display: none;
+    }
+  }
+
+  &__line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: $text-color;
+    border-radius: 3px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  // Animación a "X"
+  &__checkbox:checked ~ &__hamburger {
+    .header__line:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    .header__line:nth-child(2) {
+      opacity: 0;
+    }
+    .header__line:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+
+  // Apertura del menú desplegable
+  &__checkbox:checked ~ .nav {
+    max-height: 500px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: grey;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition:
+    max-height 0.4s ease,
+    opacity 0.3s ease;
+  z-index: 10;
+
+  @include desktop {
+    position: static;
+    width: auto;
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+    overflow: visible;
+    background-color: transparent;
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 1rem 1.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+
+    @include desktop {
+      flex-direction: row;
+      align-items: center;
+      padding: 0;
+      gap: 1.8rem;
+    }
+  }
+
+  &__link {
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.05rem;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &--active {
+      color: #38bdf8;
+    }
+  }
+}

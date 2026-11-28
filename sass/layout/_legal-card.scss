@@ -1,0 +1,76 @@
+.legal-card {
+  padding: 2rem 1.5rem;
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    145deg,
+    rgba($bg-card, 0.65),
+    rgba($bg-dark, 0.9)
+  );
+  border: 1px solid rgba($text-light, 0.1);
+  box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
+
+  @include tablet {
+    padding: 2.75rem 2.5rem;
+  }
+
+  &__intro {
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: $text-light;
+    margin: 0 0 1.75rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba($text-light, 0.08);
+  }
+
+  &__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    background-color: rgba($bg-darker, 0.55);
+    border: 1px solid rgba($text-light, 0.06);
+  }
+
+  &__label {
+    font-family: $font-heading;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $accent-cyan;
+  }
+
+  &__value {
+    font-size: 1rem;
+    line-height: 1.55;
+    color: $text-muted;
+  }
+
+  &__link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: $text-light;
+    text-decoration: none;
+    word-break: break-word;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $accent-cyan;
+    }
+  }
+}
+
+// Modificador opcional para resaltar el enlace activo en el footer
+.footer__link--active {
+  color: $accent-cyan;
+}

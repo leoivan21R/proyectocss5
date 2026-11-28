@@ -1,0 +1,44 @@
+.footer {
+  width: 100%;
+  background-color: $bg-header;
+  color: $text-color;
+  font-family: $font-primary;
+  padding: 1.5rem;
+  border-top: 1px solid rgba($text-color, 0.08);
+
+  @include desktop {
+    padding: 1.75rem 2rem;
+  }
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    @include desktop {
+      flex-direction: row;
+    }
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: $text-color;
+  }
+
+  &__link {
+    color: $text-color;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $accent-color;
+    }
+  }
+}

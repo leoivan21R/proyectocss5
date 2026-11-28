@@ -1,7 +1,19 @@
-html * {
-    font-family: $roboto-font;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
- 
+
+@mixin desktop {
+  @media (min-width: 900px) {
+    @content;
+  }
+}
+
+html * {
+  font-family: $roboto-font;
+}
+
 body {
-    overflow-x: hidden;
-} 
+  overflow-x: hidden;
+}
