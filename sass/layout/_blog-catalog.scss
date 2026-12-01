@@ -1,31 +1,64 @@
 .blog-catalog {
   background-color: $bg-darker;
   color: $text-light;
-  padding: 4.5rem 1.5rem 5.5rem;
   font-family: $font-body;
+  padding: 7rem 3rem 8rem;
 
-  @include desktop {
+  @include breakpoint(mobile) {
+    padding: 4.5rem 1.5rem 5.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 5.25rem 2rem 6.25rem;
+  }
+
+  @include breakpoint(desktop) {
     padding: 6rem 2rem 7rem;
   }
 
+  @include breakpoint(largedesktop) {
+    padding: 7rem 3rem 8rem;
+  }
+
   &__container {
-    max-width: 1200px;
+    width: 100%;
+    max-width: 1440px;
     margin: 0 auto;
+
+    @include breakpoint(desktop) {
+      max-width: 1200px;
+    }
+
+    @include breakpoint(largedesktop) {
+      max-width: 1440px;
+    }
   }
 
   &__header {
     text-align: center;
-    margin-bottom: 3rem;
+    margin-bottom: 4.25rem;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      margin-bottom: 3rem;
+    }
+
+    @include breakpoint(tablet) {
+      margin-bottom: 3.35rem;
+    }
+
+    @include breakpoint(desktop) {
       margin-bottom: 3.75rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      margin-bottom: 4.25rem;
     }
   }
 
   &__badge {
     display: inline-block;
     padding: 0.3rem 0.85rem;
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.1rem;
     font-family: $font-heading;
     font-size: 0.8rem;
     font-weight: 600;
@@ -35,28 +68,71 @@
     background-color: rgba($accent-cyan, 0.1);
     border: 1px solid rgba($accent-cyan, 0.3);
     border-radius: 999px;
+
+    @include breakpoint(mobile) {
+      margin-bottom: 0.9rem;
+    }
+
+    @include breakpoint(tablet) {
+      margin-bottom: 0.9rem;
+    }
+
+    @include breakpoint(desktop) {
+      margin-bottom: 0.9rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      margin-bottom: 1.1rem;
+    }
   }
 
   &__title {
     font-family: $font-heading;
-    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
     font-weight: 700;
+    font-size: 3.2rem;
     margin: 0;
     line-height: 1.2;
+
+    @include breakpoint(mobile) {
+      font-size: 1.9rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 2.3rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 2.75rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 3.2rem;
+    }
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
 
-    @include tablet {
+    @include breakpoint(mobile) {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    @include breakpoint(tablet) {
       grid-template-columns: repeat(2, 1fr);
       gap: 2rem;
     }
 
-    @include desktop {
+    @include breakpoint(desktop) {
+      grid-template-columns: repeat(2, 1fr);
       gap: 2.5rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
     }
   }
 }

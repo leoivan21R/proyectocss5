@@ -1,5 +1,4 @@
 .legal-card {
-  padding: 2rem 1.5rem;
   border-radius: 1.25rem;
   background: linear-gradient(
     145deg,
@@ -8,18 +7,55 @@
   );
   border: 1px solid rgba($text-light, 0.1);
   box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
+  padding: 3.25rem 3rem;
 
-  @include tablet {
+  @include breakpoint(mobile) {
+    padding: 2rem 1.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 2.5rem 2.25rem;
+  }
+
+  @include breakpoint(desktop) {
     padding: 2.75rem 2.5rem;
   }
 
+  @include breakpoint(largedesktop) {
+    padding: 3.25rem 3rem;
+  }
+
   &__intro {
-    font-size: 1.08rem;
+    font-size: 1.14rem;
     line-height: 1.65;
     color: $text-light;
-    margin: 0 0 1.75rem;
-    padding-bottom: 1.5rem;
+    margin: 0 0 2rem;
+    padding-bottom: 1.75rem;
     border-bottom: 1px solid rgba($text-light, 0.08);
+
+    @include breakpoint(mobile) {
+      font-size: 1.02rem;
+      margin: 0 0 1.75rem;
+      padding-bottom: 1.5rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 1.05rem;
+      margin: 0 0 1.75rem;
+      padding-bottom: 1.5rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1.08rem;
+      margin: 0 0 1.75rem;
+      padding-bottom: 1.5rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.14rem;
+      margin: 0 0 2rem;
+      padding-bottom: 1.75rem;
+    }
   }
 
   &__list {
@@ -28,41 +64,125 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 1.35rem;
+    gap: 1.5rem;
+
+    @include breakpoint(mobile) {
+      gap: 1.15rem;
+    }
+
+    @include breakpoint(tablet) {
+      gap: 1.25rem;
+    }
+
+    @include breakpoint(desktop) {
+      gap: 1.35rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      gap: 1.5rem;
+    }
   }
 
   &__item {
     display: flex;
     flex-direction: column;
-    gap: 0.35rem;
-    padding: 1rem 1.25rem;
+    gap: 0.4rem;
     border-radius: 0.75rem;
     background-color: rgba($bg-darker, 0.55);
     border: 1px solid rgba($text-light, 0.06);
+    padding: 1.15rem 1.4rem;
+
+    @include breakpoint(mobile) {
+      gap: 0.35rem;
+      padding: 0.9rem 1.1rem;
+    }
+
+    @include breakpoint(tablet) {
+      gap: 0.35rem;
+      padding: 1rem 1.2rem;
+    }
+
+    @include breakpoint(desktop) {
+      gap: 0.35rem;
+      padding: 1rem 1.25rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      gap: 0.4rem;
+      padding: 1.15rem 1.4rem;
+    }
   }
 
   &__label {
     font-family: $font-heading;
-    font-size: 0.82rem;
+    font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: $accent-cyan;
+
+    @include breakpoint(mobile) {
+      font-size: 0.82rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 0.82rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 0.82rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 0.85rem;
+    }
   }
 
   &__value {
-    font-size: 1rem;
+    font-size: 1.05rem;
     line-height: 1.55;
     color: $text-muted;
+
+    @include breakpoint(mobile) {
+      font-size: 0.95rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 0.98rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.05rem;
+    }
   }
 
   &__link {
-    font-size: 1rem;
     font-weight: 500;
+    font-size: 1.05rem;
     color: $text-light;
     text-decoration: none;
     word-break: break-word;
     transition: color 0.2s ease;
+
+    @include breakpoint(mobile) {
+      font-size: 0.95rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 0.98rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.05rem;
+    }
 
     &:hover {
       color: $accent-cyan;

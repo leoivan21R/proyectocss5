@@ -1,5 +1,4 @@
 .form {
-  padding: 2rem 1.5rem;
   border-radius: 1.25rem;
   background: linear-gradient(
     145deg,
@@ -8,29 +7,87 @@
   );
   border: 1px solid rgba($text-light, 0.1);
   box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
+  padding: 3.25rem 3rem;
 
-  @include tablet {
+  @include breakpoint(mobile) {
+    padding: 2rem 1.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 2.5rem 2.25rem;
+  }
+
+  @include breakpoint(desktop) {
     padding: 2.75rem 2.5rem;
+  }
+
+  @include breakpoint(largedesktop) {
+    padding: 3.25rem 3rem;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.4rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.9rem;
 
-    @include tablet {
+    @include breakpoint(mobile) {
+      grid-template-columns: 1fr;
+      gap: 1.4rem;
+    }
+
+    @include breakpoint(tablet) {
       grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
+    }
+
+    @include breakpoint(desktop) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.65rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.9rem;
     }
   }
 
   &__group {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.6rem;
+
+    @include breakpoint(mobile) {
+      gap: 0.5rem;
+    }
+
+    @include breakpoint(tablet) {
+      gap: 0.5rem;
+    }
+
+    @include breakpoint(desktop) {
+      gap: 0.5rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      gap: 0.6rem;
+    }
 
     &--full {
-      @include tablet {
+      grid-column: 1 / -1;
+
+      @include breakpoint(mobile) {
+        grid-column: auto;
+      }
+
+      @include breakpoint(tablet) {
+        grid-column: 1 / -1;
+      }
+
+      @include breakpoint(desktop) {
+        grid-column: 1 / -1;
+      }
+
+      @include breakpoint(largedesktop) {
         grid-column: 1 / -1;
       }
     }
@@ -38,18 +95,34 @@
 
   &__label {
     font-family: $font-heading;
-    font-size: 0.92rem;
+    font-size: 0.96rem;
     font-weight: 600;
     color: $text-light;
     letter-spacing: 0.01em;
+
+    @include breakpoint(mobile) {
+      font-size: 0.92rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 0.92rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 0.92rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 0.96rem;
+    }
   }
 
   &__input,
   &__textarea {
     width: 100%;
-    padding: 0.8rem 1rem;
+    padding: 0.9rem 1.1rem;
     font-family: $font-body;
-    font-size: 0.98rem;
+    font-size: 1.02rem;
     color: $text-light;
     background-color: rgba($bg-darker, 0.75);
     border: 1px solid rgba($text-light, 0.14);
@@ -60,6 +133,26 @@
       border-color 0.25s ease,
       box-shadow 0.25s ease,
       background-color 0.25s ease;
+
+    @include breakpoint(mobile) {
+      padding: 0.8rem 1rem;
+      font-size: 0.98rem;
+    }
+
+    @include breakpoint(tablet) {
+      padding: 0.8rem 1rem;
+      font-size: 0.98rem;
+    }
+
+    @include breakpoint(desktop) {
+      padding: 0.8rem 1rem;
+      font-size: 0.98rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      padding: 0.9rem 1.1rem;
+      font-size: 1.02rem;
+    }
 
     &::placeholder {
       color: rgba($text-muted, 0.6);
@@ -74,13 +167,45 @@
 
   &__textarea {
     resize: vertical;
-    min-height: 110px;
+    min-height: 125px;
+
+    @include breakpoint(mobile) {
+      min-height: 110px;
+    }
+
+    @include breakpoint(tablet) {
+      min-height: 110px;
+    }
+
+    @include breakpoint(desktop) {
+      min-height: 110px;
+    }
+
+    @include breakpoint(largedesktop) {
+      min-height: 125px;
+    }
   }
 
   // Estilo personalizado para el input de archivo
   &__input--file {
-    padding: 0.55rem 0.75rem;
+    padding: 0.6rem 0.85rem;
     cursor: pointer;
+
+    @include breakpoint(mobile) {
+      padding: 0.55rem 0.75rem;
+    }
+
+    @include breakpoint(tablet) {
+      padding: 0.55rem 0.75rem;
+    }
+
+    @include breakpoint(desktop) {
+      padding: 0.55rem 0.75rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      padding: 0.6rem 0.85rem;
+    }
 
     &::file-selector-button {
       margin-right: 0.9rem;
@@ -103,13 +228,36 @@
 
   &__actions {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 2rem;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 1.15rem;
+    margin-top: 2.25rem;
 
-    @include tablet {
+    @include breakpoint(mobile) {
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @include breakpoint(tablet) {
       flex-direction: row;
       justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @include breakpoint(desktop) {
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      flex-direction: row;
+      justify-content: flex-end;
+      gap: 1.15rem;
+      margin-top: 2.25rem;
     }
   }
 
@@ -117,10 +265,11 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.85rem 1.85rem;
+    width: auto;
+    padding: 0.95rem 2.1rem;
     font-family: $font-heading;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.05rem;
     border: none;
     border-radius: 0.55rem;
     cursor: pointer;
@@ -128,6 +277,30 @@
       transform 0.25s ease,
       box-shadow 0.25s ease,
       background-color 0.25s ease;
+
+    @include breakpoint(mobile) {
+      width: 100%;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(tablet) {
+      width: auto;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(desktop) {
+      width: auto;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      width: auto;
+      padding: 0.95rem 2.1rem;
+      font-size: 1.05rem;
+    }
 
     &--primary {
       background: linear-gradient(135deg, $accent-cyan, $accent-indigo);

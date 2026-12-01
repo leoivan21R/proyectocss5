@@ -8,32 +8,75 @@
     $bg-darker 100%
   );
   color: $text-light;
-  padding: 3.5rem 1.5rem 4.5rem;
   font-family: $font-body;
+  padding: 6.5rem 3rem 7.5rem;
 
-  @include desktop {
+  @include breakpoint(mobile) {
+    padding: 3.5rem 1.5rem 4.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 4.5rem 2rem 5.5rem;
+  }
+
+  @include breakpoint(desktop) {
     padding: 5.5rem 2rem 6.5rem;
   }
 
+  @include breakpoint(largedesktop) {
+    padding: 6.5rem 3rem 7.5rem;
+  }
+
   &__container {
-    max-width: 1200px;
+    width: 100%;
+    max-width: 1440px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 3rem;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 6rem;
     align-items: center;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    @include breakpoint(tablet) {
+      max-width: 900px;
+      grid-template-columns: 1fr;
+      gap: 3.5rem;
+    }
+
+    @include breakpoint(desktop) {
+      max-width: 1200px;
       grid-template-columns: 1.1fr 0.9fr;
       gap: 4rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      max-width: 1440px;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 6rem;
     }
   }
 
   &__content {
-    text-align: center;
     z-index: 2;
+    text-align: left;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      text-align: center;
+    }
+
+    @include breakpoint(tablet) {
+      text-align: center;
+    }
+
+    @include breakpoint(desktop) {
+      text-align: left;
+    }
+
+    @include breakpoint(largedesktop) {
       text-align: left;
     }
   }
@@ -41,7 +84,7 @@
   &__badge {
     display: inline-block;
     padding: 0.35rem 0.9rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.4rem;
     font-family: $font-heading;
     font-size: 0.85rem;
     font-weight: 600;
@@ -51,37 +94,110 @@
     background-color: rgba($accent-cyan, 0.1);
     border: 1px solid rgba($accent-cyan, 0.3);
     border-radius: 999px;
+
+    @include breakpoint(mobile) {
+      margin-bottom: 1.25rem;
+    }
+
+    @include breakpoint(tablet) {
+      margin-bottom: 1.25rem;
+    }
+
+    @include breakpoint(desktop) {
+      margin-bottom: 1.25rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      margin-bottom: 1.4rem;
+    }
   }
 
   &__title {
     font-family: $font-heading;
-    font-size: clamp(2.1rem, 4.5vw, 3.5rem);
     font-weight: 700;
-    line-height: 1.15;
-    margin: 0 0 1.25rem;
-    letter-spacing: -0.02em;
+    font-size: 4rem;
+    line-height: 1.12;
+    max-width: 16ch;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.025em;
+
+    @include breakpoint(mobile) {
+      font-size: 2.1rem;
+      max-width: none;
+      margin: 0 auto 1.25rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 2.8rem;
+      max-width: none;
+      margin: 0 auto 1.25rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 3.4rem;
+      max-width: 17ch;
+      margin: 0 0 1.25rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 4rem;
+      max-width: 16ch;
+      margin: 0 0 1.5rem;
+    }
   }
 
   &__description {
-    font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+    font-size: 1.25rem;
     line-height: 1.65;
     color: $text-muted;
-    max-width: 56ch;
-    margin: 0 auto 2rem;
+    max-width: 54ch;
+    margin: 0 0 2.5rem;
 
-    @include desktop {
-      margin-left: 0;
+    @include breakpoint(mobile) {
+      font-size: 1.05rem;
+      margin: 0 auto 2rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 1.12rem;
+      margin: 0 auto 2.25rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1.18rem;
+      margin: 0 0 2rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.25rem;
+      margin: 0 0 2.5rem;
     }
   }
 
   &__actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
+    justify-content: flex-start;
+    gap: 1.25rem;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    @include breakpoint(tablet) {
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    @include breakpoint(desktop) {
       justify-content: flex-start;
+      gap: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      justify-content: flex-start;
+      gap: 1.25rem;
     }
   }
 
@@ -89,16 +205,41 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.85rem 1.75rem;
+    width: auto;
+    padding: 0.95rem 2rem;
     font-family: $font-heading;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.05rem;
     text-decoration: none;
     border-radius: 0.5rem;
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease,
       background-color 0.25s ease;
+
+    @include breakpoint(mobile) {
+      width: 100%;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(tablet) {
+      width: auto;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(desktop) {
+      width: auto;
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      width: auto;
+      padding: 0.95rem 2rem;
+      font-size: 1.05rem;
+    }
 
     &--primary {
       background: linear-gradient(135deg, $accent-cyan, $accent-indigo);
@@ -130,17 +271,33 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     z-index: 2;
+
+    @include breakpoint(mobile) {
+      align-items: center;
+    }
+
+    @include breakpoint(tablet) {
+      align-items: center;
+    }
+
+    @include breakpoint(desktop) {
+      align-items: flex-end;
+    }
+
+    @include breakpoint(largedesktop) {
+      align-items: flex-end;
+    }
   }
 
   // Halo de luz detrás del banner
   &__glow {
     position: absolute;
-    width: 80%;
-    height: 80%;
-    top: 10%;
-    left: 10%;
+    width: 85%;
+    height: 85%;
+    top: 8%;
+    right: 5%;
     background: radial-gradient(
       circle,
       rgba($accent-cyan, 0.35) 0%,
@@ -154,7 +311,7 @@
 
   &__image {
     width: 100%;
-    max-width: 540px;
+    max-width: 660px;
     height: auto;
     display: block;
     border-radius: 1rem;
@@ -163,6 +320,22 @@
     transition:
       transform 0.4s ease,
       border-color 0.4s ease;
+
+    @include breakpoint(mobile) {
+      max-width: 100%;
+    }
+
+    @include breakpoint(tablet) {
+      max-width: 600px;
+    }
+
+    @include breakpoint(desktop) {
+      max-width: 540px;
+    }
+
+    @include breakpoint(largedesktop) {
+      max-width: 660px;
+    }
 
     &:hover {
       transform: translateY(-6px) scale(1.01);

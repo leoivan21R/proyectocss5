@@ -4,13 +4,25 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 1rem 1.5rem;
+  padding: 1.4rem 3rem;
   background-color: $bg-header;
   color: $text-color;
   font-family: $font-primary;
 
-  @include desktop {
+  @include breakpoint(mobile) {
+    padding: 1rem 1.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 1.15rem 1.75rem;
+  }
+
+  @include breakpoint(desktop) {
     padding: 1.25rem 2rem; // Un poco más de respiro arriba/abajo para el logo grande
+  }
+
+  @include breakpoint(largedesktop) {
+    padding: 1.4rem 3rem;
   }
 
   &__logo {
@@ -19,14 +31,26 @@
     z-index: 20;
 
     img {
-      width: 150px; // Tamaño en móvil y tablet (< 900px)
+      width: 225px; // Tamaño base fijo para evitar desbordes en largedesktop y 1921px+
       max-width: 100%;
       height: auto;
       display: block;
       transition: width 0.3s ease; // Transición suave al redimensionar la ventana
 
-      @include desktop {
-        width: 210px; // Tamaño más grande en desktop (>= 900px)
+      @include breakpoint(mobile) {
+        width: 150px;
+      }
+
+      @include breakpoint(tablet) {
+        width: 175px;
+      }
+
+      @include breakpoint(desktop) {
+        width: 210px;
+      }
+
+      @include breakpoint(largedesktop) {
+        width: 225px;
       }
     }
   }
@@ -35,9 +59,9 @@
     display: none;
   }
 
-  // Visible en CUALQUIER pantalla menor a 900px (0px hasta 899px)
+  // Visible en móvil y tablet, oculto en desktop y largedesktop
   &__hamburger {
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: space-between;
     width: 30px;
@@ -47,8 +71,19 @@
     cursor: pointer;
     z-index: 20;
 
-    // Solo se oculta cuando la pantalla mide 900px o más
-    @include desktop {
+    @include breakpoint(mobile) {
+      display: flex;
+    }
+
+    @include breakpoint(tablet) {
+      display: flex;
+    }
+
+    @include breakpoint(desktop) {
+      display: none;
+    }
+
+    @include breakpoint(largedesktop) {
       display: none;
     }
   }
@@ -79,28 +114,71 @@
 
   // Apertura del menú desplegable
   &__checkbox:checked ~ .nav {
-    max-height: 500px;
-    opacity: 1;
-    pointer-events: auto;
+    @include breakpoint(mobile) {
+      max-height: 500px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @include breakpoint(tablet) {
+      max-height: 500px;
+      opacity: 1;
+      pointer-events: auto;
+    }
   }
 }
 
 .nav {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 100%;
-  background-color: grey;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transition:
-    max-height 0.4s ease,
-    opacity 0.3s ease;
+  position: static;
+  width: auto;
+  max-height: none;
+  opacity: 1;
+  pointer-events: auto;
+  overflow: visible;
+  background-color: transparent;
   z-index: 10;
 
-  @include desktop {
+  @include breakpoint(mobile) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: grey;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease;
+  }
+
+  @include breakpoint(tablet) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: grey;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease;
+  }
+
+  @include breakpoint(desktop) {
+    position: static;
+    width: auto;
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+    overflow: visible;
+    background-color: transparent;
+  }
+
+  @include breakpoint(largedesktop) {
     position: static;
     width: auto;
     max-height: none;
@@ -113,16 +191,38 @@
   &__list {
     list-style: none;
     margin: 0;
-    padding: 1rem 1.5rem 2rem;
+    padding: 0;
     display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.2rem;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem 1.5rem 2rem;
+      gap: 1.2rem;
+    }
+
+    @include breakpoint(tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.25rem 1.75rem 2.25rem;
+      gap: 1.4rem;
+    }
+
+    @include breakpoint(desktop) {
       flex-direction: row;
       align-items: center;
       padding: 0;
       gap: 1.8rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      flex-direction: row;
+      align-items: center;
+      padding: 0;
+      gap: 2.2rem;
     }
   }
 
@@ -130,8 +230,24 @@
     color: #f8fafc;
     text-decoration: none;
     font-weight: 500;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     transition: color 0.2s ease;
+
+    @include breakpoint(mobile) {
+      font-size: 1.05rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 1.1rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1.05rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.1rem;
+    }
 
     &:hover,
     &--active {

@@ -1,21 +1,183 @@
-.nav {
-  // Estilos móviles (menú desplegable oculto por defecto)
-  position: absolute;
-  top: 100%;
-  left: 0;
+.header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   width: 100%;
+  padding: 1.4rem 3rem; // Base para largedesktop y 1921px+
   background-color: $bg-header;
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  pointer-events: none;
-  transition:
-    max-height 0.4s ease,
-    opacity 0.3s ease;
+  color: $text-color;
+  font-family: $font-primary;
+
+  @include breakpoint(mobile) {
+    padding: 1rem 1.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 1.15rem 1.75rem;
+  }
+
+  @include breakpoint(desktop) {
+    padding: 1.25rem 2rem;
+  }
+
+  @include breakpoint(largedesktop) {
+    padding: 1.4rem 3rem;
+  }
+
+  &__logo {
+    margin: 0;
+    flex-shrink: 0;
+    z-index: 20;
+
+    img {
+      width: 225px; // Tamaño base fijo para largedesktop y 1921px+
+      max-width: 100%;
+      height: auto;
+      display: block;
+      transition: width 0.3s ease;
+
+      @include breakpoint(mobile) {
+        width: 150px;
+      }
+
+      @include breakpoint(tablet) {
+        width: 175px;
+      }
+
+      @include breakpoint(desktop) {
+        width: 210px;
+      }
+
+      @include breakpoint(largedesktop) {
+        width: 225px;
+      }
+    }
+  }
+
+  &__checkbox {
+    display: none;
+  }
+
+  &__hamburger {
+    display: none; // Oculto por defecto en desktop, largedesktop y 1921px+
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    margin-left: auto;
+    flex-shrink: 0;
+    cursor: pointer;
+    z-index: 20;
+
+    @include breakpoint(mobile) {
+      display: flex;
+    }
+
+    @include breakpoint(tablet) {
+      display: flex;
+    }
+
+    @include breakpoint(desktop) {
+      display: none;
+    }
+
+    @include breakpoint(largedesktop) {
+      display: none;
+    }
+  }
+
+  &__line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: $text-color;
+    border-radius: 3px;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  // Animación a "X"
+  &__checkbox:checked ~ &__hamburger {
+    .header__line:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    .header__line:nth-child(2) {
+      opacity: 0;
+    }
+    .header__line:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+
+  // Apertura del menú desplegable (solo mobile y tablet)
+  &__checkbox:checked ~ .nav {
+    @include breakpoint(mobile) {
+      max-height: 500px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @include breakpoint(tablet) {
+      max-height: 500px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+.nav {
+  position: static;
+  width: auto;
+  max-height: none;
+  opacity: 1;
+  pointer-events: auto;
+  overflow: visible;
+  background-color: transparent;
   z-index: 10;
 
-  @include desktop {
-    // Estilos escritorio (barra horizontal visible)
+  @include breakpoint(mobile) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: $bg-header;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease;
+  }
+
+  @include breakpoint(tablet) {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: $bg-header;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition:
+      max-height 0.4s ease,
+      opacity 0.3s ease;
+  }
+
+  @include breakpoint(desktop) {
+    position: static;
+    width: auto;
+    max-height: none;
+    opacity: 1;
+    pointer-events: auto;
+    overflow: visible;
+    background-color: transparent;
+  }
+
+  @include breakpoint(largedesktop) {
     position: static;
     width: auto;
     max-height: none;
@@ -28,16 +190,38 @@
   &__list {
     list-style: none;
     margin: 0;
-    padding: 1rem 1.5rem 2rem;
+    padding: 0;
     display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.2rem;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1rem 1.5rem 2rem;
+      gap: 1.2rem;
+    }
+
+    @include breakpoint(tablet) {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 1.5rem 2rem 2.5rem;
+      gap: 1.5rem;
+    }
+
+    @include breakpoint(desktop) {
       flex-direction: row;
       align-items: center;
       padding: 0;
       gap: 1.8rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      flex-direction: row;
+      align-items: center;
+      padding: 0;
+      gap: 2.2rem;
     }
   }
 
@@ -45,8 +229,24 @@
     color: $text-color;
     text-decoration: none;
     font-weight: 500;
-    font-size: 1.05rem;
+    font-size: 1.1rem;
     transition: color 0.2s ease;
+
+    @include breakpoint(mobile) {
+      font-size: 1.05rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 1.15rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1.05rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.1rem;
+    }
 
     &:hover,
     &--active {

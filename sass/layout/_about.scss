@@ -4,23 +4,43 @@
 .about {
   background-color: $bg-darker;
   color: $text-light;
-  padding: 4rem 1.5rem;
   font-family: $font-body;
   border-top: 1px solid rgba($text-light, 0.06);
+  padding: 6.5rem 2.5rem;
 
-  @include desktop {
+  @include breakpoint(mobile) {
+    padding: 4rem 1.5rem;
+  }
+
+  @include breakpoint(tablet) {
+    padding: 4.75rem 2rem;
+  }
+
+  @include breakpoint(desktop) {
     padding: 5.5rem 2rem;
   }
 
+  @include breakpoint(largedesktop) {
+    padding: 6.5rem 2.5rem;
+  }
+
   &__container {
-    max-width: 1000px;
+    width: 100%;
+    max-width: 1160px;
     margin: 0 auto;
+
+    @include breakpoint(desktop) {
+      max-width: 1000px;
+    }
+
+    @include breakpoint(largedesktop) {
+      max-width: 1160px;
+    }
   }
 
   &__card {
     position: relative;
     text-align: center;
-    padding: 3rem 1.75rem;
     border-radius: 1.25rem;
     background: linear-gradient(
       145deg,
@@ -29,16 +49,29 @@
     );
     border: 1px solid rgba($accent-cyan, 0.2);
     box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.6);
+    padding: 4.75rem 4rem;
 
-    @include desktop {
+    @include breakpoint(mobile) {
+      padding: 2.5rem 1.5rem;
+    }
+
+    @include breakpoint(tablet) {
+      padding: 3.5rem 2.5rem;
+    }
+
+    @include breakpoint(desktop) {
       padding: 4rem 3.5rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      padding: 4.75rem 4rem;
     }
   }
 
   &__badge {
     display: inline-block;
     padding: 0.3rem 0.85rem;
-    margin-bottom: 1rem;
+    margin-bottom: 1.2rem;
     font-family: $font-heading;
     font-size: 0.8rem;
     font-weight: 600;
@@ -48,32 +81,93 @@
     background-color: rgba($accent-cyan, 0.1);
     border: 1px solid rgba($accent-cyan, 0.3);
     border-radius: 999px;
+
+    @include breakpoint(mobile) {
+      margin-bottom: 1rem;
+    }
+
+    @include breakpoint(tablet) {
+      margin-bottom: 1rem;
+    }
+
+    @include breakpoint(desktop) {
+      margin-bottom: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      margin-bottom: 1.2rem;
+    }
   }
 
   &__title {
     font-family: $font-heading;
-    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
     font-weight: 700;
-    margin: 0 0 1rem;
+    font-size: 3rem;
+    margin: 0 0 1.2rem;
     line-height: 1.2;
+
+    @include breakpoint(mobile) {
+      font-size: 1.8rem;
+      margin: 0 0 1rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 2.2rem;
+      margin: 0 0 1rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 2.6rem;
+      margin: 0 0 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 3rem;
+      margin: 0 0 1.2rem;
+    }
   }
 
   &__description {
-    font-size: clamp(1.05rem, 1.6vw, 1.15rem);
+    font-size: 1.22rem;
     line-height: 1.65;
     color: $text-muted;
-    max-width: 54ch;
-    margin: 0 auto 2rem;
+    max-width: 58ch;
+    margin: 0 auto 2.35rem;
+
+    @include breakpoint(mobile) {
+      font-size: 1.05rem;
+      max-width: 54ch;
+      margin: 0 auto 2rem;
+    }
+
+    @include breakpoint(tablet) {
+      font-size: 1.1rem;
+      max-width: 54ch;
+      margin: 0 auto 2rem;
+    }
+
+    @include breakpoint(desktop) {
+      font-size: 1.15rem;
+      max-width: 54ch;
+      margin: 0 auto 2rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      font-size: 1.22rem;
+      max-width: 58ch;
+      margin: 0 auto 2.35rem;
+    }
   }
 
   &__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.85rem 1.85rem;
+    width: auto;
+    padding: 0.95rem 2rem;
     font-family: $font-heading;
     font-weight: 600;
-    font-size: 1rem;
+    font-size: 1.05rem;
     text-decoration: none;
     border-radius: 0.5rem;
     background: linear-gradient(135deg, $accent-cyan, $accent-indigo);
@@ -82,6 +176,30 @@
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease;
+
+    @include breakpoint(mobile) {
+      width: 100%;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(tablet) {
+      width: auto;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(desktop) {
+      width: auto;
+      padding: 0.85rem 1.85rem;
+      font-size: 1rem;
+    }
+
+    @include breakpoint(largedesktop) {
+      width: auto;
+      padding: 0.95rem 2rem;
+      font-size: 1.05rem;
+    }
 
     &:hover {
       transform: translateY(-2px);

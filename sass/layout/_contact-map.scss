@@ -1,8 +1,8 @@
 .contact-map {
   position: relative;
   width: 100%;
-  min-height: 360px;
   height: 100%;
+  min-height: 510px;
   border-radius: 1.25rem;
   overflow: hidden;
   background: linear-gradient(
@@ -14,8 +14,20 @@
   box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.6);
   transition: border-color 0.3s ease;
 
-  @include desktop {
+  @include breakpoint(mobile) {
+    min-height: 320px;
+  }
+
+  @include breakpoint(tablet) {
+    min-height: 380px;
+  }
+
+  @include breakpoint(desktop) {
     min-height: 455px; // Iguala visualmente la altura del formulario en escritorio
+  }
+
+  @include breakpoint(largedesktop) {
+    min-height: 510px; // Iguala visualmente la altura ampliada del formulario en pantallas grandes
   }
 
   &:hover {
